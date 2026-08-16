@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parade - Prototipo</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 16px; }
+    #board { margin-bottom: 12px; }
+    .card { display:inline-block; padding:8px 12px; border-radius:6px; margin:4px; color:#fff }
+    .red{background:#c0392b} .yellow{background:#f1c40f;color:#000} .green{background:#27ae60}
+    .blue{background:#2980b9} .purple{background:#8e44ad} .black{background:#2d3436}
+    #hand button { margin:4px }
+    .section { margin-bottom: 16px }
+  </style>
+</head>
+<body>
+  <h1>Parade — Prototipo local</h1>
+  <div class="section">
+    <button id="newGame">Nueva partida</button>
+    <button id="whoWon">Pedir ganador</button>
+    <span id="me"></span>
+  </div>
+
+  <div class="section">
+    <h3>Tablero</h3>
+    <div id="board"></div>
+  </div>
+
+  <div class="section">
+    <h3>Mi mano</h3>
+    <div id="hand"></div>
+  </div>
+
+  <div class="section">
+    <h3>Jugadores</h3>
+    <div id="players"></div>
+  </div>
+
+  <div class="section">
+    <h3>Scoreboard (parcial)</h3>
+    <div id="scoreboard"></div>
+  </div>
+
+  <div class="section">
+    <h3>Mensajes</h3>
+    <div id="log"></div>
+  </div>
+
+  <script src="/static/client.js"></script>
+</body>
+</html>
