@@ -42,6 +42,7 @@ async def broadcast_state():
 
 @app.websocket("/ws")
 async def websocket_endpoint(ws: WebSocket):
+    global game
     await ws.accept()
     player_idx = None
     async with lock:
@@ -84,7 +85,6 @@ async def websocket_endpoint(ws: WebSocket):
             elif action == "new_game":
                 # reiniciar juego
                 async with lock:
-                    global game
                     game = Game(num_players=2)
                 await broadcast_state()
 

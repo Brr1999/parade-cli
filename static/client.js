@@ -18,12 +18,23 @@
       boardEl.appendChild(d);
     });
 
-    // players
+    // players (summary)
     const playersEl = document.getElementById('players');
     playersEl.innerHTML = '';
     state.players.forEach((p, idx) => {
       const pdiv = document.createElement('div');
       pdiv.innerHTML = `<strong>${p.name}</strong> - mano: ${p.hand_count} / capturadas: ${p.captured_count}`;
+      // mostrar pequeñas miniaturas de las cartas capturadas
+      const caps = document.createElement('div');
+      p.captured.forEach(c => {
+        const cd = document.createElement('span');
+        cd.className = 'card ' + c.color;
+        cd.style.padding = '4px 6px';
+        cd.style.fontSize = '0.9em';
+        cd.innerText = c.value;
+        caps.appendChild(cd);
+      });
+      pdiv.appendChild(caps);
       playersEl.appendChild(pdiv);
     });
 
@@ -41,15 +52,31 @@
     me.hand.forEach((c, i) => {
       const btn = document.createElement('button');
       btn.innerText = c.value + ' (' + c.color + ')';
-      btn.style.background = '';
       btn.onclick = () => {
-        // enviar acción play con índice 0-based
         ws.send(JSON.stringify({action: 'play', card_index: i}));
         log('jugado: ' + c.value + ' ' + c.color + ' (índice ' + i + ')');
       };
       const wrap = document.createElement('span');
       wrap.appendChild(btn);
       handEl.appendChild(wrap);
+    });
+
+    // scoreboard: conteo por color y puntaje parcial calculado en el cliente
+    const scoreboardEl = document.getElementById('scoreboard');
+    scoreboardEl.innerHTML = '';
+    const colors = ['red','yellow','green','blue','purple','black'];
+    state.players.forEach((p, idx) => {
+      const row = document.createElement('div');
+      row.innerHTML = `<strong>${p.name}</strong> `;
+      const counts = {};
+      colors.forEach(c => counts[c] = {number:0, score:0});
+      p.captured.forEach(card => {
+        counts[card.color].number += 1;
+        counts[card.color].score += card.value;
+      });
+      const parts = colors.map(c => `${c}: ${counts[c].number} (${counts[c].score})`);
+      row.innerHTML += parts.join(' | ');
+      scoreboardEl.appendChild(row);
     });
   }
 
@@ -79,6 +106,11 @@
   document.getElementById('newGame').addEventListener('click', ()=>{
     ws.send(JSON.stringify({action: 'new_game'}));
     log('Solicitud de nueva partida enviada');
+  });
+
+  document.getElementById('whoWon').addEventListener('click', ()=>{
+    ws.send(JSON.stringify({action: 'who_won'}));
+    log('Solicitud de ganador enviada');
   });
 
 })();
